@@ -12,7 +12,7 @@ export interface DevInspectorOptions {
   enabled?: boolean;
   /** Reserved for future use: patterns of files to exclude from instrumentation. */
   exclude?: (string | RegExp)[];
-  /** API route the runtime should talk to. Default: `/api/0inspect/source`. */
+  /** API route the runtime should talk to. Default: `/api/0inspector/source`. */
   apiPath?: string;
 }
 
@@ -34,7 +34,7 @@ export function withDevInspector(
       runBabelSetup();
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      console.warn(`[0inspect] Could not configure Babel automatically: ${message}`);
+      console.warn(`[0inspector] Could not configure Babel automatically: ${message}`);
     }
   }
 
@@ -61,9 +61,9 @@ function runBabelSetup(): void {
     if (!detection.includesPlugin) {
       console.warn(
         [
-          `[0inspect] Found ${detection.filename} but it does not reference @0inspect/babel-plugin.`,
+          `[0inspector] Found ${detection.filename} but it does not reference 0inspector-babel-plugin.`,
           `Add the plugin to the "plugins" array, e.g.:`,
-          `  ["@0inspect/babel-plugin", { "projectRoot": "." }]`,
+          `  ["0inspector-babel-plugin", { "projectRoot": "." }]`,
         ].join('\n'),
       );
     }
@@ -74,7 +74,7 @@ function runBabelSetup(): void {
   const created = createDefaultBabelrc(cwd);
   const rel = path.relative(cwd, created) || created;
   console.log(
-    `[0inspect] Created ${rel} with @0inspect/babel-plugin. Restart the dev server for Babel to pick it up.`,
+    `[0inspector] Created ${rel} with 0inspector-babel-plugin. Restart the dev server for Babel to pick it up.`,
   );
   maybeWarnSwc();
 }
@@ -82,7 +82,7 @@ function runBabelSetup(): void {
 function maybeWarnSwc(): void {
   console.warn(
     [
-      '[0inspect] Adding a .babelrc disables SWC in Next.js.',
+      '[0inspector] Adding a .babelrc disables SWC in Next.js.',
       'If you rely on next/font or other SWC-only features you may need to revert.',
       'An SWC plugin is planned for v1.1.',
     ].join(' '),

@@ -40,7 +40,7 @@ export function Panel({
         fontSize: 13,
         color: "#111",
       }}
-      data-0inspect-panel=""
+      data-0inspector-panel=""
     >
       {toast ? (
         <div
@@ -105,7 +105,7 @@ export function Panel({
                   whiteSpace: "nowrap",
                 }}
               >
-                0inspect
+                0inspector
               </span>
             </div>
             <button
@@ -200,7 +200,7 @@ export function Panel({
             fontSize: 13,
             maxWidth: 320,
           }}
-          aria-label="Open 0inspect panel"
+          aria-label="Open 0inspector panel"
         >
           <Crosshair size={18} weight="regular" color="#3b82f6" />
           <span
@@ -279,7 +279,7 @@ function SettingsPopover({
         gap: 12,
       }}
       role="dialog"
-      aria-label="0inspect settings"
+      aria-label="0inspector settings"
     >
       <div
         style={{
@@ -317,7 +317,7 @@ function SettingsPopover({
             >
               <input
                 type="radio"
-                name="0inspect-hotkey"
+                name="0inspector-hotkey"
                 value={hk}
                 checked={settings.hotkey === hk}
                 onChange={() => onChange({ ...settings, hotkey: hk })}
@@ -346,7 +346,7 @@ function SettingsPopover({
             >
               <input
                 type="radio"
-                name="0inspect-format"
+                name="0inspector-format"
                 value={fmt}
                 checked={settings.outputFormat === fmt}
                 onChange={() => onChange({ ...settings, outputFormat: fmt })}

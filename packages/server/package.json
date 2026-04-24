@@ -1,5 +1,5 @@
 {
-  "name": "0inspect",
+  "name": "0inspector",
   "version": "0.1.0",
   "description": "A Next.js dev tool that stamps JSX with source-location data attributes so developers can hover/click elements and copy AI-ready prompts.",
   "author": "westartupuk <cosmin@westartup.co.uk>",
@@ -50,13 +50,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/westartupuk/0inspect.git",
+    "url": "git+https://github.com/westartupuk/0inspector.git",
     "directory": "packages/server"
   },
   "bugs": {
-    "url": "https://github.com/westartupuk/0inspect/issues"
+    "url": "https://github.com/westartupuk/0inspector/issues"
   },
-  "homepage": "https://github.com/westartupuk/0inspect/tree/main/packages/server#readme",
+  "homepage": "https://github.com/westartupuk/0inspector/tree/main/packages/server#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -66,8 +66,8 @@
     "react-dom": ">=18"
   },
   "dependencies": {
-    "@0inspect/babel-plugin": "workspace:*",
-    "@0inspect/runtime": "workspace:*"
+    "0inspector-babel-plugin": "workspace:*",
+    "0inspector-runtime": "workspace:*"
   },
   "devDependencies": {
     "next": "^15.0.0",

@@ -4,7 +4,7 @@
   ],
   "plugins": [
     [
-      "@0inspect/babel-plugin",
+      "0inspector-babel-plugin",
       {
         "projectRoot": "."
       }

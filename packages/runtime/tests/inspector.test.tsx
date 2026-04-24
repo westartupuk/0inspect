@@ -41,14 +41,14 @@ describe("DevInspector — no-op modes", () => {
 
   it("renders panel when enabled (default dev)", () => {
     const { container } = render(<DevInspector enabled={true} />);
-    expect(container.querySelector("[data-0inspect-panel]")).not.toBeNull();
+    expect(container.querySelector("[data-0inspector-panel]")).not.toBeNull();
   });
 
   it("only the first mounted instance renders", () => {
     const { container: a } = render(<DevInspector enabled={true} />);
     const { container: b } = render(<DevInspector enabled={true} />);
-    expect(a.querySelector("[data-0inspect-panel]")).not.toBeNull();
-    expect(b.querySelector("[data-0inspect-panel]")).toBeNull();
+    expect(a.querySelector("[data-0inspector-panel]")).not.toBeNull();
+    expect(b.querySelector("[data-0inspector-panel]")).toBeNull();
   });
 });
 
@@ -89,7 +89,7 @@ describe("DevInspector — capture flow", () => {
     });
 
     expect(fetchMock).toHaveBeenCalledWith(
-      "/api/0inspect/source",
+      "/api/0inspector/source",
       expect.objectContaining({ method: "POST" }),
     );
     expect(writeText).toHaveBeenCalledTimes(1);

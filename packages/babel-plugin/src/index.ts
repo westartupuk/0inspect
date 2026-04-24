@@ -79,7 +79,7 @@ export default function plugin(
   { types: t }: typeof import('@babel/core'),
 ): PluginObj<PluginPass & { opts: PluginOptions }> {
   return {
-    name: '@0inspect/babel-plugin',
+    name: '0inspector-babel-plugin',
     visitor: {
       JSXOpeningElement(path$, state) {
         const opts = state.opts as PluginOptions;

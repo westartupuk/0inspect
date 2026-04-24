@@ -8,13 +8,13 @@
     "start": "next start"
   },
   "dependencies": {
-    "0inspect": "workspace:*",
+    "0inspector": "workspace:*",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@0inspect/babel-plugin": "workspace:*",
+    "0inspector-babel-plugin": "workspace:*",
     "@types/node": "^22",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

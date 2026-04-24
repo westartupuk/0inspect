@@ -9,7 +9,7 @@ async function loadApp() {
 }
 
 function tempCwd(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspect-api-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspector-api-'));
 }
 
 describe('App Router POST handler', () => {

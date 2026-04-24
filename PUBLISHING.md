@@ -1,4 +1,4 @@
-# Publishing 0inspect
+# Publishing 0inspector
 
 ## GitHub vs npm
 
@@ -6,31 +6,23 @@ You do not need GitHub before publishing to npm. npm only needs a valid `package
 
 GitHub is still worth setting up first because the package metadata in this repo points users to source, issues, and package documentation.
 
-## Current Name Constraint
+## Package Names
 
-As of 2026-04-24, the npm package name `0inspect` is already published by another maintainer:
+As of 2026-04-24, these npm package names were checked and were not published:
 
-- Package: `0inspect`
-- Latest version found: `0.0.2`
-- Repository listed on npm: `https://github.com/simple-works/0inspect`
-
-That means this project cannot publish the unscoped `0inspect` package unless the existing npm maintainer transfers ownership or adds the publishing npm account as a maintainer.
-
-The practical options are:
-
-1. Request ownership or maintainer access for `0inspect` on npm.
-2. Rename the public package to a scope you control, for example `@westartupuk/0inspect`.
-3. Use local tarballs for private testing until the npm naming decision is resolved.
+- `0inspector`
+- `0inspector-runtime`
+- `0inspector-babel-plugin`
 
 ## Package Layout
 
 This workspace has three publishable packages:
 
-- `packages/babel-plugin`: `@0inspect/babel-plugin`
-- `packages/runtime`: `@0inspect/runtime`
-- `packages/server`: `0inspect`
+- `packages/babel-plugin`: `0inspector-babel-plugin`
+- `packages/runtime`: `0inspector-runtime`
+- `packages/server`: `0inspector`
 
-Publish them in that order because the public `0inspect` package depends on the two lower-level packages.
+Publish them in that order because the public `0inspector` package depends on the two lower-level packages.
 
 ## Dry Run
 
@@ -42,10 +34,10 @@ This builds all workspace packages and runs `bun pm pack --dry-run` in each publ
 
 ## Publish
 
-Publishing requires npm authentication and package ownership:
+Publishing requires npm authentication:
 
 ```bash
 CONFIRM_PUBLISH=1 bun run publish:packages
 ```
 
-If npm rejects `0inspect` because of name ownership, either complete the package transfer or rename the package before publishing.
+If npm rejects a package because the name was claimed after the availability check, pick a new name or scope before publishing.

@@ -1,6 +1,6 @@
 import type { Settings } from "./types";
 
-const STORAGE_KEY = "0inspect:settings";
+const STORAGE_KEY = "0inspector:settings";
 
 export const defaultSettings: Settings = {
   hotkey: "Alt",

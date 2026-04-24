@@ -29,7 +29,7 @@ export default function HomePage() {
           dev tool
         </span>
         <h1 style={{ fontSize: 40, fontWeight: 700, margin: 0, letterSpacing: '-0.02em' }}>
-          0inspect test app
+          0inspector test app
         </h1>
         <p style={{ color: '#6b7280', margin: 0, fontSize: 16 }}>
           Hover or click any element below to copy an AI-ready prompt.

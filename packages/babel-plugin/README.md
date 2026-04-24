@@ -1,8 +1,8 @@
-# @0inspect/babel-plugin
+# 0inspector-babel-plugin
 
-Low-level Babel plugin for [0inspect](https://github.com/0pixel/0inspect). Stamps every JSX opening element with `data-inspector-*` attributes so the 0inspect runtime can map DOM nodes back to their source locations.
+Low-level Babel plugin for [0inspector](https://github.com/westartupuk/0inspector). Stamps every JSX opening element with `data-inspector-*` attributes so the 0inspector runtime can map DOM nodes back to their source locations.
 
-Most users should not reach for this package directly — the [`0inspect`](../server) wrapper auto-configures it inside Next.js. Use it manually when you need custom Babel integration.
+Most users should not reach for this package directly — the [`0inspector`](../server) wrapper auto-configures it inside Next.js. Use it manually when you need custom Babel integration.
 
 ## What it does
 
@@ -22,7 +22,7 @@ Fragments (`<>…</>`, `<Fragment>`, `<React.Fragment>`), already-stamped elemen
 {
   "presets": ["next/babel"],
   "plugins": [
-    ["@0inspect/babel-plugin", { "projectRoot": "." }]
+    ["0inspector-babel-plugin", { "projectRoot": "." }]
   ]
 }
 ```

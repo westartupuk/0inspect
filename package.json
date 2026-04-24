@@ -1,5 +1,5 @@
 {
-  "name": "0inspect-workspace",
+  "name": "0inspector-workspace",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -17,12 +17,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/westartupuk/0inspect.git"
+    "url": "git+https://github.com/westartupuk/0inspector.git"
   },
   "bugs": {
-    "url": "https://github.com/westartupuk/0inspect/issues"
+    "url": "https://github.com/westartupuk/0inspector/issues"
   },
-  "homepage": "https://github.com/westartupuk/0inspect#readme",
+  "homepage": "https://github.com/westartupuk/0inspector#readme",
   "devDependencies": {
     "typescript": "^5.6.3",
     "tsup": "^8.3.5",

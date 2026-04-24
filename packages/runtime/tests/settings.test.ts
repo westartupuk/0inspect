@@ -17,14 +17,14 @@ describe("settings", () => {
 
   it("ignores invalid hotkey and format values", () => {
     window.localStorage.setItem(
-      "0inspect:settings",
+      "0inspector:settings",
       JSON.stringify({ hotkey: "NotAKey", outputFormat: "xml" }),
     );
     expect(loadSettings()).toEqual(defaultSettings);
   });
 
   it("recovers from malformed JSON", () => {
-    window.localStorage.setItem("0inspect:settings", "{not json");
+    window.localStorage.setItem("0inspector:settings", "{not json");
     expect(loadSettings()).toEqual(defaultSettings);
   });
 });

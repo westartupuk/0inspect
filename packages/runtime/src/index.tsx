@@ -29,7 +29,7 @@ export type {
 // Module-level guard so only the first mounted <DevInspector /> instance renders.
 let instanceMounted = false;
 
-const DEFAULT_API_PATH = "/api/0inspect/source";
+const DEFAULT_API_PATH = "/api/0inspector/source";
 
 function resolveEnabled(enabled: boolean | undefined): boolean {
   if (typeof enabled === "boolean") return enabled;
@@ -253,7 +253,7 @@ function InspectorImpl({
 
     const isInsidePanel = (target: EventTarget | null): boolean => {
       if (!(target instanceof Element)) return false;
-      return !!target.closest("[data-0inspect-panel]");
+      return !!target.closest("[data-0inspector-panel]");
     };
 
     const onMouseMove = (e: MouseEvent) => {

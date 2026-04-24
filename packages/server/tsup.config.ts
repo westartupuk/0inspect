@@ -12,5 +12,5 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   target: 'node18',
-  external: ['next', 'react', 'react-dom', '@0inspect/runtime', '@0inspect/babel-plugin'],
+  external: ['next', 'react', 'react-dom', '0inspector-runtime', '0inspector-babel-plugin'],
 });

@@ -29,7 +29,7 @@ function transform(
   return result.code;
 }
 
-describe('@0inspect/babel-plugin', () => {
+describe('0inspector-babel-plugin', () => {
   it('stamps a plain element', () => {
     const out = transform(`<div className="card">Hello</div>;`);
     expect(out).toContain('data-inspector-file="src/page.tsx"');

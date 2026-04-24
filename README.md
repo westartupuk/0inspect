@@ -1,35 +1,31 @@
-# 0inspect
+# 0inspector
 
-0inspect is a Next.js development tool that maps rendered elements back to their JSX source location, then copies an AI-ready prompt with the relevant source context.
+0inspector is a Next.js development tool that maps rendered elements back to their JSX source location, then copies an AI-ready prompt with the relevant source context.
 
 This repository is a Bun workspace with three publishable packages:
 
-- `0inspect` in `packages/server`: the public package most apps should install.
-- `@0inspect/runtime` in `packages/runtime`: the React overlay.
-- `@0inspect/babel-plugin` in `packages/babel-plugin`: the JSX source-location transform.
+- `0inspector` in `packages/server`: the public package most apps should install.
+- `0inspector-runtime` in `packages/runtime`: the React overlay.
+- `0inspector-babel-plugin` in `packages/babel-plugin`: the JSX source-location transform.
 
 ## Install
 
-When the npm package name is available to this project:
-
 ```bash
-bun add -D 0inspect
+bun add -D 0inspector
 ```
 
 Equivalent npm usage:
 
 ```bash
-npm install --save-dev 0inspect
+npm install --save-dev 0inspector
 ```
-
-Important: the npm package name `0inspect` is currently already published by another maintainer. Registry installs under the exact name `0inspect` require either a package transfer from the current npm maintainer or a rename to a scoped package such as `@westartupuk/0inspect`.
 
 ## Usage
 
 ```ts
 // next.config.ts
 import type { NextConfig } from "next";
-import { withDevInspector } from "0inspect/config";
+import { withDevInspector } from "0inspector/config";
 
 const nextConfig: NextConfig = {};
 
@@ -37,13 +33,13 @@ export default withDevInspector(nextConfig);
 ```
 
 ```ts
-// app/api/0inspect/source/route.ts
-export { POST } from "0inspect/api";
+// app/api/0inspector/source/route.ts
+export { POST } from "0inspector/api";
 ```
 
 ```tsx
 // app/layout.tsx
-import { DevInspector } from "0inspect";
+import { DevInspector } from "0inspector";
 
 export default function RootLayout({
   children,
@@ -81,7 +77,7 @@ Package dry run:
 bun run publish:dry-run
 ```
 
-Actual publishing requires npm authentication and package-name ownership:
+Actual publishing requires npm authentication:
 
 ```bash
 CONFIRM_PUBLISH=1 bun run publish:packages
@@ -91,10 +87,10 @@ CONFIRM_PUBLISH=1 bun run publish:packages
 
 GitHub is not required before publishing to npm, but it is strongly recommended because package metadata, source links, issue links, and provenance workflows all rely on a stable repository URL.
 
-Publish order matters because `0inspect` depends on the two lower-level packages:
+Publish order matters because `0inspector` depends on the two lower-level packages:
 
-1. `@0inspect/babel-plugin`
-2. `@0inspect/runtime`
-3. `0inspect`
+1. `0inspector-babel-plugin`
+2. `0inspector-runtime`
+3. `0inspector`
 
-`bun pm pack` rewrites the workspace dependencies in the published `0inspect` tarball to the package version, so consumers receive normal registry dependencies instead of `workspace:*`.
+`bun pm pack` rewrites the workspace dependencies in the published `0inspector` tarball to the package version, so consumers receive normal registry dependencies instead of `workspace:*`.

@@ -30,7 +30,7 @@ export function detectBabelConfig(cwd: string): BabelConfigDetection {
 function fileMentionsPlugin(file: string): boolean {
   try {
     const content = fs.readFileSync(file, 'utf8');
-    return content.includes('@0inspect/babel-plugin');
+    return content.includes('0inspector-babel-plugin');
   } catch {
     return false;
   }
@@ -40,7 +40,7 @@ export function createDefaultBabelrc(cwd: string): string {
   const full = path.join(cwd, '.babelrc');
   const body = {
     presets: ['next/babel'],
-    plugins: [['@0inspect/babel-plugin', { projectRoot: '.' }]],
+    plugins: [['0inspector-babel-plugin', { projectRoot: '.' }]],
   };
   fs.writeFileSync(full, JSON.stringify(body, null, 2) + '\n', 'utf8');
   return full;

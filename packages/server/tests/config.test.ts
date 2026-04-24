@@ -10,7 +10,7 @@ const loadConfig = async () => {
 };
 
 function makeTempDir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspect-cfg-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspector-cfg-'));
 }
 
 describe('withDevInspector', () => {
@@ -72,7 +72,7 @@ describe('withDevInspector', () => {
     expect(fs.existsSync(babelrc)).toBe(true);
     const parsed = JSON.parse(fs.readFileSync(babelrc, 'utf8'));
     expect(parsed.presets).toContain('next/babel');
-    expect(JSON.stringify(parsed.plugins)).toContain('@0inspect/babel-plugin');
+    expect(JSON.stringify(parsed.plugins)).toContain('0inspector-babel-plugin');
   });
 
   it('warns when existing .babelrc lacks the plugin', async () => {
@@ -83,7 +83,7 @@ describe('withDevInspector', () => {
     const { withDevInspector } = await loadConfig();
     withDevInspector({}, { enabled: true });
     const warned = warnSpy.mock.calls.some((c) =>
-      String(c[0]).includes('does not reference @0inspect/babel-plugin'),
+      String(c[0]).includes('does not reference 0inspector-babel-plugin'),
     );
     expect(warned).toBe(true);
   });
@@ -93,13 +93,13 @@ describe('withDevInspector', () => {
       path.join(tmp, '.babelrc'),
       JSON.stringify({
         presets: ['next/babel'],
-        plugins: [['@0inspect/babel-plugin', { projectRoot: '.' }]],
+        plugins: [['0inspector-babel-plugin', { projectRoot: '.' }]],
       }),
     );
     const { withDevInspector } = await loadConfig();
     withDevInspector({}, { enabled: true });
     const complained = warnSpy.mock.calls.some((c) =>
-      String(c[0]).includes('does not reference @0inspect/babel-plugin'),
+      String(c[0]).includes('does not reference 0inspector-babel-plugin'),
     );
     expect(complained).toBe(false);
   });

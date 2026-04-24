@@ -5,7 +5,7 @@ import path from 'node:path';
 import { detectBabelConfig, createDefaultBabelrc } from '../src/babelrc-manager.js';
 
 function mkTmp(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspect-babel-'));
+  return fs.mkdtempSync(path.join(os.tmpdir(), '0inspector-babel-'));
 }
 
 describe('babelrc-manager', () => {
@@ -35,10 +35,10 @@ describe('babelrc-manager', () => {
     expect(r.filename).toBe('babel.config.js');
   });
 
-  it('detects presence of @0inspect/babel-plugin', () => {
+  it('detects presence of 0inspector-babel-plugin', () => {
     fs.writeFileSync(
       path.join(tmp, '.babelrc'),
-      JSON.stringify({ plugins: [['@0inspect/babel-plugin', {}]] }),
+      JSON.stringify({ plugins: [['0inspector-babel-plugin', {}]] }),
     );
     const r = detectBabelConfig(tmp);
     expect(r.includesPlugin).toBe(true);
@@ -55,6 +55,6 @@ describe('babelrc-manager', () => {
     const content = fs.readFileSync(path.join(tmp, '.babelrc'), 'utf8');
     const parsed = JSON.parse(content);
     expect(parsed.presets).toEqual(['next/babel']);
-    expect(parsed.plugins[0][0]).toBe('@0inspect/babel-plugin');
+    expect(parsed.plugins[0][0]).toBe('0inspector-babel-plugin');
   });
 });

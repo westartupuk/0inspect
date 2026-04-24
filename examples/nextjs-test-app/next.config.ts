@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { withDevInspector } from '0inspect/config';
+import { withDevInspector } from '0inspector/config';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
