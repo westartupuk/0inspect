@@ -1,0 +1,33 @@
+{
+  "name": "0inspect-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter='./packages/*' build",
+    "test": "bun run --filter='./packages/*' test",
+    "dev": "bun run --filter='./packages/*' dev",
+    "clean": "bun run --filter='./packages/*' clean",
+    "pack:local": "bash ./scripts/pack-local.sh",
+    "publish:dry-run": "bash ./scripts/publish-dry-run.sh",
+    "publish:packages": "bash ./scripts/publish-packages.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/westartupuk/0inspect.git"
+  },
+  "bugs": {
+    "url": "https://github.com/westartupuk/0inspect/issues"
+  },
+  "homepage": "https://github.com/westartupuk/0inspect#readme",
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "tsup": "^8.3.5",
+    "vitest": "^2.1.5",
+    "@types/node": "^22.9.0"
+  },
+  "packageManager": "bun@1.1.38"
+}

@@ -1,0 +1,79 @@
+{
+  "name": "0inspect",
+  "version": "0.1.0",
+  "description": "A Next.js dev tool that stamps JSX with source-location data attributes so developers can hover/click elements and copy AI-ready prompts.",
+  "author": "westartupuk <cosmin@westartup.co.uk>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./api": {
+      "types": "./dist/api/app.d.ts",
+      "import": "./dist/api/app.js",
+      "require": "./dist/api/app.cjs"
+    },
+    "./api/pages": {
+      "types": "./dist/api/pages.d.ts",
+      "import": "./dist/api/pages.js",
+      "require": "./dist/api/pages.cjs"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js",
+      "require": "./dist/config.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "nextjs",
+    "devtool",
+    "jsx",
+    "inspector",
+    "ai",
+    "source-maps"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/westartupuk/0inspect.git",
+    "directory": "packages/server"
+  },
+  "bugs": {
+    "url": "https://github.com/westartupuk/0inspect/issues"
+  },
+  "homepage": "https://github.com/westartupuk/0inspect/tree/main/packages/server#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "next": ">=14",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@0inspect/babel-plugin": "workspace:*",
+    "@0inspect/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "next": "^15.0.0",
+    "vitest": "^2.1.5",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "@types/node": "^22"
+  }
+}

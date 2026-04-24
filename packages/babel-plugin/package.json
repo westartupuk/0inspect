@@ -1,0 +1,61 @@
+{
+  "name": "@0inspect/babel-plugin",
+  "version": "0.1.0",
+  "description": "Babel plugin that stamps JSX elements with source-location data attributes for the 0inspect dev tool.",
+  "author": "westartupuk <cosmin@westartup.co.uk>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@babel/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@babel/plugin-syntax-jsx": "^7.25.0",
+    "@babel/types": "^7.25.0",
+    "@types/babel__core": "^7.20.5",
+    "babel-plugin-tester": "^11.0.4",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  },
+  "keywords": [
+    "babel-plugin",
+    "jsx",
+    "0inspect",
+    "next.js",
+    "dev-tool"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/westartupuk/0inspect.git",
+    "directory": "packages/babel-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/westartupuk/0inspect/issues"
+  },
+  "homepage": "https://github.com/westartupuk/0inspect/tree/main/packages/babel-plugin#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

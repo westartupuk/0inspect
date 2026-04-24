@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+*.log
+.DS_Store
+.env*
+!.env.example
+bun.lockb
+# Local tarballs used for machine-local installs into other apps.
+.packed
