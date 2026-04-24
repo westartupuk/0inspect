@@ -20,7 +20,7 @@ The practical options are:
 
 1. Request ownership or maintainer access for `0inspect` on npm.
 2. Rename the public package to a scope you control, for example `@westartupuk/0inspect`.
-3. Install from GitHub until the npm naming decision is resolved.
+3. Use local tarballs for private testing until the npm naming decision is resolved.
 
 ## Package Layout
 

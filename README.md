@@ -22,7 +22,7 @@ Equivalent npm usage:
 npm install --save-dev 0inspect
 ```
 
-Important: the npm package name `0inspect` is currently already published by another maintainer. This repo can still be used from GitHub, but registry installs under the exact name `0inspect` require either a package transfer from the current npm maintainer or a rename to a scoped package such as `@westartupuk/0inspect`.
+Important: the npm package name `0inspect` is currently already published by another maintainer. Registry installs under the exact name `0inspect` require either a package transfer from the current npm maintainer or a rename to a scoped package such as `@westartupuk/0inspect`.
 
 ## Usage
 
