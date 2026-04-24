@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { INSPECTOR_BABEL_PLUGIN, LEGACY_INSPECTOR_BABEL_PLUGIN } from '../src/babelrc-manager.js';
 
 const loadConfig = async () => {
   // Fresh import so the `babelSetupRan` module-level flag resets.
@@ -72,7 +73,22 @@ describe('withDevInspector', () => {
     expect(fs.existsSync(babelrc)).toBe(true);
     const parsed = JSON.parse(fs.readFileSync(babelrc, 'utf8'));
     expect(parsed.presets).toContain('next/babel');
-    expect(JSON.stringify(parsed.plugins)).toContain('0inspector-babel-plugin');
+    expect(parsed.plugins[0][0]).toBe(INSPECTOR_BABEL_PLUGIN);
+  });
+
+  it('updates legacy .babelrc plugin names created by older releases', async () => {
+    const babelrc = path.join(tmp, '.babelrc');
+    fs.writeFileSync(
+      babelrc,
+      JSON.stringify({
+        presets: ['next/babel'],
+        plugins: [[LEGACY_INSPECTOR_BABEL_PLUGIN, { projectRoot: '.' }]],
+      }),
+    );
+    const { withDevInspector } = await loadConfig();
+    withDevInspector({}, { enabled: true });
+    const parsed = JSON.parse(fs.readFileSync(babelrc, 'utf8'));
+    expect(parsed.plugins[0][0]).toBe(INSPECTOR_BABEL_PLUGIN);
   });
 
   it('warns when existing .babelrc lacks the plugin', async () => {
@@ -93,7 +109,7 @@ describe('withDevInspector', () => {
       path.join(tmp, '.babelrc'),
       JSON.stringify({
         presets: ['next/babel'],
-        plugins: [['0inspector-babel-plugin', { projectRoot: '.' }]],
+        plugins: [[INSPECTOR_BABEL_PLUGIN, { projectRoot: '.' }]],
       }),
     );
     const { withDevInspector } = await loadConfig();

@@ -94,3 +94,16 @@ Publish order matters because `0inspector` depends on the two lower-level packag
 3. `0inspector`
 
 `bun pm pack` rewrites the workspace dependencies in the published `0inspector` tarball to the package version, so consumers receive normal registry dependencies instead of `workspace:*`.
+
+## Manual Babel Setup
+
+The `withDevInspector` wrapper creates or repairs `.babelrc` automatically. If you need to configure Babel yourself, use the `module:` prefix:
+
+```json
+{
+  "presets": ["next/babel"],
+  "plugins": [["module:0inspector-babel-plugin", { "projectRoot": "." }]]
+}
+```
+
+Without `module:`, Next/Babel may try to load `babel-plugin-0inspector-babel-plugin`.

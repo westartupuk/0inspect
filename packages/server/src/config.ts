@@ -1,5 +1,10 @@
 import path from 'node:path';
-import { detectBabelConfig, createDefaultBabelrc } from './babelrc-manager.js';
+import {
+  INSPECTOR_BABEL_PLUGIN,
+  detectBabelConfig,
+  createDefaultBabelrc,
+  updateLegacyBabelrcPluginSpecifier,
+} from './babelrc-manager.js';
 
 // We intentionally don't import from `next` to keep this dep optional.
 export type NextConfig = Record<string, unknown> & {
@@ -58,12 +63,26 @@ function runBabelSetup(): void {
   const detection = detectBabelConfig(cwd);
 
   if (detection.path) {
-    if (!detection.includesPlugin) {
+    if (detection.usesLegacyPluginName) {
+      if (updateLegacyBabelrcPluginSpecifier(detection.path)) {
+        console.log(
+          `[0inspector] Updated ${detection.filename} to use ${INSPECTOR_BABEL_PLUGIN}. Restart the dev server for Babel to pick it up.`,
+        );
+      } else {
+        console.warn(
+          [
+            `[0inspector] Found ${detection.filename} with the legacy Babel plugin specifier.`,
+            `Next.js may resolve "0inspector-babel-plugin" as "babel-plugin-0inspector-babel-plugin".`,
+            `Change it to: ["${INSPECTOR_BABEL_PLUGIN}", { "projectRoot": "." }]`,
+          ].join('\n'),
+        );
+      }
+    } else if (!detection.includesPlugin) {
       console.warn(
         [
           `[0inspector] Found ${detection.filename} but it does not reference 0inspector-babel-plugin.`,
           `Add the plugin to the "plugins" array, e.g.:`,
-          `  ["0inspector-babel-plugin", { "projectRoot": "." }]`,
+          `  ["${INSPECTOR_BABEL_PLUGIN}", { "projectRoot": "." }]`,
         ].join('\n'),
       );
     }
@@ -74,7 +93,7 @@ function runBabelSetup(): void {
   const created = createDefaultBabelrc(cwd);
   const rel = path.relative(cwd, created) || created;
   console.log(
-    `[0inspector] Created ${rel} with 0inspector-babel-plugin. Restart the dev server for Babel to pick it up.`,
+    `[0inspector] Created ${rel} with ${INSPECTOR_BABEL_PLUGIN}. Restart the dev server for Babel to pick it up.`,
   );
   maybeWarnSwc();
 }

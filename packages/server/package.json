@@ -1,6 +1,6 @@
 {
   "name": "0inspector",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A Next.js dev tool that stamps JSX with source-location data attributes so developers can hover/click elements and copy AI-ready prompts.",
   "author": "westartupuk <cosmin@westartup.co.uk>",
   "type": "module",

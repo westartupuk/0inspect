@@ -22,10 +22,12 @@ Fragments (`<>…</>`, `<Fragment>`, `<React.Fragment>`), already-stamped elemen
 {
   "presets": ["next/babel"],
   "plugins": [
-    ["0inspector-babel-plugin", { "projectRoot": "." }]
+    ["module:0inspector-babel-plugin", { "projectRoot": "." }]
   ]
 }
 ```
+
+The `module:` prefix is required in Next.js Babel configs so Babel resolves this exact package instead of expanding the name to `babel-plugin-0inspector-babel-plugin`.
 
 ## Options
 

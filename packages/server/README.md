@@ -42,7 +42,16 @@ const nextConfig: NextConfig = {
 export default withDevInspector(nextConfig);
 ```
 
-On first dev run, 0inspector will either create a `.babelrc` for you or warn you how to add `0inspector-babel-plugin` to your existing Babel config.
+On first dev run, 0inspector will either create a `.babelrc` for you, repair the legacy plugin name created by older releases, or warn you how to add the plugin to your existing Babel config.
+
+If you maintain the Babel config manually, use the `module:` prefix so Next.js resolves this exact package name:
+
+```json
+{
+  "presets": ["next/babel"],
+  "plugins": [["module:0inspector-babel-plugin", { "projectRoot": "." }]]
+}
+```
 
 ### 2. Add the dev-only API route
 
@@ -100,6 +109,21 @@ withDevInspector(nextConfig, {
 ## Known caveat: Babel vs SWC
 
 0inspector uses a Babel plugin to stamp JSX today. Adding a `.babelrc` to a Next.js project disables SWC. If you rely on `next/font` or other SWC-only features you will see a warning, and you may need to revert. A native SWC plugin is planned for v1.1.
+
+## Troubleshooting
+
+### `Cannot find module 'babel-plugin-0inspector-babel-plugin'`
+
+Use `module:0inspector-babel-plugin` in your Babel config. Without the `module:` prefix, Babel may apply its normal plugin-name expansion and look for `babel-plugin-0inspector-babel-plugin`.
+
+```json
+{
+  "presets": ["next/babel"],
+  "plugins": [["module:0inspector-babel-plugin", { "projectRoot": "." }]]
+}
+```
+
+Restart `next dev` after changing `.babelrc`.
 
 ## Development
 

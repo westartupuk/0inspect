@@ -96,9 +96,11 @@ Then add a Babel config in the target app:
 // babel.config.js
 module.exports = {
   presets: ["next/babel"],
-  plugins: [["0inspector-babel-plugin", { projectRoot: "." }]],
+  plugins: [["module:0inspector-babel-plugin", { projectRoot: "." }]],
 };
 ```
+
+Important: keep the `module:` prefix. Without it, Next/Babel may resolve the plugin as `babel-plugin-0inspector-babel-plugin` and fail with `Cannot find module 'babel-plugin-0inspector-babel-plugin'`.
 
 Then mount the runtime:
 
@@ -140,6 +142,7 @@ Why this matters:
 - In the same test setup, `babel.config.js` worked.
 - In the same test setup, `babel.config.cjs` failed in the Babel loader.
 - `0inspector` currently relies on Babel for JSX stamping, so install steps must account for that.
+- Babel configs must reference `module:0inspector-babel-plugin`, not bare `0inspector-babel-plugin`, to avoid Babel's package-name expansion in Next.js.
 - `0inspector` should be treated as a development-only tool.
 
 ## 6. Target app layout rules
@@ -158,6 +161,8 @@ After installing into the target app:
 3. Confirm the HTML includes `data-inspector-file`, `data-inspector-line`, `data-inspector-column`, and `data-inspector-name`.
 4. POST to `/api/0inspector/source` with a real source file, line, and column.
 5. Confirm the API returns `200` and includes `source`, `componentName`, and `routePath`.
+
+If the dev server reports `Cannot find module 'babel-plugin-0inspector-babel-plugin'`, change the Babel plugin entry to `module:0inspector-babel-plugin` and restart `next dev`.
 
 ## 8. Recommended upstream product updates
 

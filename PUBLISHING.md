@@ -8,7 +8,7 @@ GitHub is still worth setting up first because the package metadata in this repo
 
 ## Package Names
 
-As of 2026-04-24, these npm package names were checked and were not published:
+As of 2026-04-24, these npm package names are published:
 
 - `0inspector`
 - `0inspector-runtime`

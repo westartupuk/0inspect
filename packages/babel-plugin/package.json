@@ -1,6 +1,6 @@
 {
   "name": "0inspector-babel-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Babel plugin that stamps JSX elements with source-location data attributes for the 0inspector dev tool.",
   "author": "westartupuk <cosmin@westartup.co.uk>",
   "type": "module",

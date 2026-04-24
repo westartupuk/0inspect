@@ -1,6 +1,6 @@
 {
   "name": "0inspector-runtime",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React runtime UI for 0inspector — hover/click JSX elements to copy AI-ready prompts.",
   "author": "westartupuk <cosmin@westartup.co.uk>",
   "type": "module",
